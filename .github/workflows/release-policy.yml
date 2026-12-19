@@ -1,0 +1,26 @@
+name: Release policy
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  release-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check branch, tag and app versions
+        env:
+          HEAD_REF: ${{ github.head_ref || github.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          args=(--ref "$HEAD_REF")
+          if [[ -n "$BASE_SHA" ]]; then
+            if git cat-file -e "$BASE_SHA:VERSION" 2>/dev/null; then
+              args+=(--base "$BASE_SHA")
+            else
+              echo "Bootstrapping version files"
+            fi
+          fi
+          python3 scripts/version.py "${args[@]}"

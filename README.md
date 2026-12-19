@@ -64,3 +64,5 @@ The iOS CPU usage ring, per-core view and memory usage estimates draw on [Stats]
 ## License
 
 [MIT](LICENSE)
+
+[Branching and versioning](docs/releases.md) · [Changelog](CHANGELOG.md)
