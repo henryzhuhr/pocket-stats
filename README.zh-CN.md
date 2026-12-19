@@ -64,3 +64,5 @@ iOS 版的 CPU 占用圆环、逐核视图和内存用量估算参考了 macOS �
 ## 许可证
 
 [MIT](LICENSE)
+
+[分支与版本管理](docs/releases.md) · [更新日志](CHANGELOG.md)
