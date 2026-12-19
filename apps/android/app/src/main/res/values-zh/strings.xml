@@ -1,0 +1,8 @@
+<resources>
+    <string name="local">仅本机 · 前台每 2 秒采样</string>
+    <string name="memory">可用内存</string>
+    <string name="total">物理内存</string>
+    <string name="cores">可用 CPU 核心</string>
+    <string name="battery">电池电量</string>
+    <string name="storage">可用空间</string>
+</resources>

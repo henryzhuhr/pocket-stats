@@ -1,0 +1,8 @@
+<resources>
+    <string name="local">Local only · foreground sampling every 2s</string>
+    <string name="memory">Available memory</string>
+    <string name="total">Total memory</string>
+    <string name="cores">Available CPU cores</string>
+    <string name="battery">Battery</string>
+    <string name="storage">Available storage</string>
+</resources>

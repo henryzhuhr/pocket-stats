@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["address", "gateway", "port", "token", "certificate"],
+  "properties": {
+    "address": {"$ref": "#/$defs/private"},
+    "gateway": {"$ref": "#/$defs/private"},
+    "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "token": {"type": "string", "pattern": "^[!-~]{24,256}$"},
+    "certificate": {"type": "string", "minLength": 1, "contentEncoding": "base64"}
+  },
+  "$defs": {
+    "private": {"type": "string", "format": "ipv4", "pattern": "^(10[.]|172[.](1[6-9]|2[0-9]|3[01])[.]|192[.]168[.])"}
+  }
+}
